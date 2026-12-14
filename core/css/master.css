@@ -1,0 +1,29 @@
+@charset "UTF-8";
+/**
+ * 
+ * 
+ * @updated 26.09.01
+ * @copyright 2026 Hold'inCorp. All rights reserved.
+ * @author 1Dkvr
+ * @license Apache-2.0 ./LICENSE
+ * @contact inprogress.company
+ *
+ * @link https://developer.mozilla.org/docs/Web/CSS/@charset
+ * @link https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@import
+ * @link https://developer.mozilla.org/docs/Web/CSS/Reference/At-rules/@layer
+ */
+
+/* Files importation */
+@import url('./core.css') layer(core);
+@import url('./base.css') layer(base);
+
+@layer core, base;
+/* @import url('./reset.css') layer(reset);
+@import url('./layout.css') layer(layout);
+@import url('./layout.css') layer(utilities); */
+
+/**
+ * @description Declaration order (low to high)
+ *
+ */
+/* @layer tokens, reset, default-style, layout, components, utilities; */
