@@ -1,4 +1,4 @@
-@supports (top: --test()) {
+@supports at-rule(@function) {
     @function --container(--max-width) {
         result: min(100% - var(--space-lg) * 2, var(--max-width));
     }
@@ -7,11 +7,16 @@
 @layer layout {
     [container] {
         width: min(100% - var(--space-lg) * 2, var(--container-width, 80rem)); /* ~1280px */
-        width: --container(var(--container-width, 80rem)); /* ~1280px */
-        
+
         margin-inline: auto;
         container-type: inline-size;
         container-name: wrapper;
+    }
+
+    @supports at-rule(@function) {
+        [container] {
+            width: --container(var(--container-width, 80rem));
+        }
     }
 
     [container="sm"] { --container-width: 48rem; /* ~768px */ }
