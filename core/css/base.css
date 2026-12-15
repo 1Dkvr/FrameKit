@@ -49,7 +49,8 @@
         color: var(--text-main);
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: var(--text-md);
-        line-height: 1.55;
+        line-height: 1.35;
+        /* line-height: 1.55; */
         /* Prevents horizontal overflow from unbreakable long strings (e.g., URLs) */
         overflow-wrap: break-word;
         /**
@@ -67,6 +68,8 @@
         margin-block-start: var(--space-lg);
         margin-block-end: var(--space-sm);
         text-wrap: balance;
+        
+        &:last-child { margin-block-end: 0em; }
     }
 
     h1 { font-size: var(--text-2x); }
@@ -79,10 +82,32 @@
     p, ul, ol, dl, blockquote, figure {
         margin-block-end: var(--space-md);
         text-wrap: pretty;
+        
+        &:last-child { margin-block-end: 0em; }
     }
 
     ul, ol {
         padding-inline-start: var(--space-lg);
+    }
+
+    mark {
+        color: var(--text-main);
+        border-radius: var(--radius-sm);
+        padding-inline: var(--space-xs);
+        background-color: oklch(from var(--color-system) calc(l + 0.1) c h / 0.8);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+    }
+
+    sup { vertical-align: text-top; }
+    sub { vertical-align: text-bottom; }
+    sup, sub { line-height: 1; font-size-adjust: 0.45; }
+
+    del, ins { text-decoration-style: wavy; }
+
+    del, ins, u {
+        text-decoration-color: oklch(from var(--color-system) calc(l + 0.1) c h / 0.8);
+        text-decoration-thickness: 0.1em;
     }
 
     /* Responsive Media Elements */
@@ -96,10 +121,10 @@
 
     /* Modern Links & Interactive State */
     a:where(.default-link, :not([class],[id])) {
-        color: color-mix(in srgb, var(--color-system) 80%, currentColor);
+        color: var(--color-system);
         font-weight:400;
         text-decoration: underline;
-        text-decoration-color: oklch(from var(--text-main) l c h / 0.25);
+        text-decoration-color: oklch(from var(--color-system) l c h / 0.25);
         text-decoration-thickness: 0.1em;
         text-underline-offset: 0.1em;
         text-decoration-skip-ink: auto;
@@ -107,10 +132,10 @@
             color var(--duration-base) ease-in-out, 
             text-decoration-color var(--duration-base) ease-in-out,
             text-decoration-thickness var(--duration-fast) ease-in-out;
-    
+        
         &:hover {
-            color: var(--color-system);
-            text-decoration-color: oklch(from var(--color-system) l c h / 0.33);
+            color: color-mix(in srgb, var(--color-system) 80%, currentColor);
+            text-decoration-color: oklch(from var(--text-main) l c h / 0.25);
         }
     }
 
@@ -132,15 +157,12 @@
         touch-action: manipulation; /* Mobile optimisation */
     }
 
-    button, [type="button"], [type="reset"], [type="submit"] {
-        cursor: pointer;
-    }
+    button, [type="button"], [type="reset"], [type="submit"] { cursor: pointer; }
+
+    input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--color-system); }
 
     /* Communicates inactive state visually */
-    :disabled {
-        cursor: not-allowed;
-        opacity: 0.6;
-    }
+    :disabled { cursor: not-allowed; opacity: 0.6; }
 
     /* Anchor Target Layout Adjustment */
     /* Prevents anchored elements from being hidden under fixed headers */
@@ -149,11 +171,9 @@
     /* Accessible Keyboard Focus & Text Selection */
     :focus-visible {
         outline: 0.125rem solid var(--color-system);
-        outline-offset: 0.25rem;
+        outline-offset: 0.2rem;
         border-radius: var(--radius-xs);
     }
 
-    ::selection {
-        background-color:  oklch(from var(--color-system) calc(l + 0.1) c h / 0.25);
-    }
+    ::selection { background-color:  oklch(from var(--color-system) calc(l + 0.1) c h / 0.33); }
 }

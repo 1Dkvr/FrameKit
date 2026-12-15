@@ -16,8 +16,9 @@
 /* Files importation */
 @import url('./core.css') layer(core);
 @import url('./base.css') layer(base);
+@import url('./container.css') layer(layout);
 
-@layer core, base;
+@layer core, base, layout;
 /* @import url('./reset.css') layer(reset);
 @import url('./layout.css') layer(layout);
 @import url('./layout.css') layer(utilities); */
