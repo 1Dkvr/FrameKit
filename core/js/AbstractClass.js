@@ -9,6 +9,9 @@
  */
 
 import Ø1D from "../../Humans.js";
+// const humansUrl = new URL("../../Humans.js", import.meta.url);
+// const { default: Ø1D } = await import(humansUrl.href);
+// const { default: Ø1D } = await import((new URL("../../Humans.js", import.meta.url)).href);
 
 /**
  * @abstract
